@@ -1,0 +1,10 @@
+{
+  "name": "傘いる？",
+  "short_name": "傘いる？",
+  "description": "帰る時間までの空を見て、傘がいるかをひとことで判断します。",
+  "lang": "ja",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f2ed",
+  "theme_color": "#f4f2ed"
+}
