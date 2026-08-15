@@ -15,6 +15,7 @@ function at(hour: number, day = 1): Date {
 function forecast(hour: number, options: Partial<HourlyForecast> = {}, day = 1): HourlyForecast {
   return {
     time: at(hour, day),
+    temperature: 26,
     precipitationProbability: 10,
     precipitation: 0,
     rain: 0,

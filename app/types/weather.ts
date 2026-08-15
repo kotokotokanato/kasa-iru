@@ -5,6 +5,7 @@ export interface Coordinates {
 
 export interface HourlyForecast {
   time: Date;
+  temperature: number | null;
   precipitationProbability: number | null;
   precipitation: number | null;
   rain: number | null;

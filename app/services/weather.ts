@@ -5,6 +5,7 @@ interface OpenMeteoResponse {
   utc_offset_seconds?: unknown;
   hourly?: {
     time?: unknown;
+    temperature_2m?: unknown;
     precipitation_probability?: unknown;
     precipitation?: unknown;
     rain?: unknown;
@@ -37,6 +38,7 @@ export function mapWeatherResponse(raw: OpenMeteoResponse): WeatherForecast {
     if (typeof value !== "number" || !Number.isFinite(value)) return [];
     return [{
       time: new Date(value * 1000),
+      temperature: numberAt(raw.hourly?.temperature_2m, index),
       precipitationProbability: numberAt(raw.hourly?.precipitation_probability, index),
       precipitation: numberAt(raw.hourly?.precipitation, index),
       rain: numberAt(raw.hourly?.rain, index),
@@ -56,7 +58,7 @@ export async function fetchWeather(
   const params = new URLSearchParams({
     latitude: String(coordinates.latitude),
     longitude: String(coordinates.longitude),
-    hourly: "precipitation_probability,precipitation,rain,showers,weather_code",
+    hourly: "temperature_2m,precipitation_probability,precipitation,rain,showers,weather_code",
     timezone: "auto",
     timeformat: "unixtime",
     past_hours: "1",

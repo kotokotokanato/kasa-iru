@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     appleWebApp: {
       capable: true,
-      statusBarStyle: "default",
+      statusBarStyle: "black-translucent",
       title,
     },
     openGraph: {
@@ -26,13 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       type: "website",
       locale: "ja_JP",
-      ...(origin ? { url: origin, images: [{ url: `${origin}/og.png`, width: 1730, height: 910, alt: "傘いる？ — 帰る時間までの雨をひとことで判断" }] } : {}),
+      ...(origin ? { url: origin, images: [{ url: `${origin}/og-v2.png`, width: 1734, height: 907, alt: "傘いる？ — 持ってけ。／いらない。をひとことで判断" }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(origin ? { images: [`${origin}/og.png`] } : {}),
+      ...(origin ? { images: [`${origin}/og-v2.png`] } : {}),
     },
   };
 }
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4f2ed",
+  themeColor: "#397fbd",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
